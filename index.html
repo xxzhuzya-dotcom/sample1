@@ -1,190 +1,217 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUXE DENT | Премиальная Стоматология</title>
+    <title>Healthy Smiles Dentistry | Dentist in Fairfax, VA</title>
+    <meta name="description" content="Comprehensive dental care in Fairfax, VA. Gold Invisalign Provider. Schedule your appointment today!">
     
-    <meta name="description" content="Инновационная стоматология: имплантация, виниры и эстетика. Запишитесь на прием.">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A365D', // Глубокий синий
+                        accent: '#2C7A7B',  // Бирюзовый
+                        gold: '#D4AF37',    // Золотой для премиальности
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --primary: #1A252F;
-            --accent: #0077B6;
-            --gold: #C5A059;
-            --light: #FFFFFF;
-            --gray-bg: #F8FAFB;
-            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Montserrat', sans-serif; color: var(--primary); background: var(--light); line-height: 1.6; }
-        
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        section { padding: 100px 0; }
-        h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 50px; }
-
-        /* --- Navigation --- */
-        header {
-            position: fixed; top: 0; width: 100%; z-index: 1000;
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 25px 5%; transition: var(--transition);
-        }
-        header.scrolled { background: rgba(255,255,255,0.98); padding: 15px 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
-
-        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 1px; color: var(--primary); text-decoration: none; }
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
-        .nav-links a:hover { color: var(--accent); }
-
-        /* --- Hero --- */
-        .hero {
-            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
-            color: white; text-align: center; overflow: hidden;
-        }
-        .hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: -1; }
-        
-        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 20px; }
-        .hero-content p { font-size: 1.2rem; margin-bottom: 40px; font-weight: 300; }
-
-        .btn {
-            display: inline-block; padding: 16px 35px; border-radius: 50px;
-            text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.8rem;
-            letter-spacing: 1.5px; transition: var(--transition);
-        }
-        .btn-accent { background: var(--accent); color: white; border: none; }
-        .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,119,182,0.3); }
-
-        /* --- Services Grid --- */
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .s-card {
-            position: relative; height: 400px; border-radius: 15px; overflow: hidden;
-            cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-        }
-        .s-card img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
-        .s-card:hover img { transform: scale(1.1); }
-        .s-info { position: absolute; bottom: 0; padding: 30px; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.8)); width: 100%; }
-
-        /* --- Form --- */
-        .contact-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        form { display: flex; flex-direction: column; gap: 15px; }
-        input, select { padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
-
-        /* --- FAQ --- */
-        .faq-item { background: var(--gray-bg); margin-bottom: 10px; border-radius: 10px; }
-        .faq-header { padding: 20px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
-        .faq-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.3s; color: #555; }
-
-        @media (max-width: 768px) {
-            .contact-flex { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-        }
+        .glass-effect { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .hero-gradient { background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.4)), url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80'); background-size: cover; background-position: center; }
     </style>
 </head>
-<body>
+<body class="bg-gray-50 text-gray-800 font-sans">
 
-    <header id="navbar">
-        <a href="#" class="logo">LUXE DENT</a>
-        <nav class="nav-links">
-            <a href="#services">Услуги</a>
-            <a href="#about">О нас</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Запись</a>
+    <div class="bg-primary text-white py-2 px-4 text-center text-sm font-medium">
+        <p>✨ $1,000 Off Invisalign + New Patient Special $119! <a href="#offers" class="underline ml-2 hover:text-gold transition">Claim Offer</a></p>
+    </div>
+
+    <header class="sticky top-0 z-50 glass-effect border-b border-gray-200">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                    <span class="text-white font-heading font-bold">HS</span>
+                </div>
+                <span class="font-heading font-bold text-xl tracking-tight text-primary uppercase">Healthy Smiles</span>
+            </a>
+
+            <ul class="hidden lg:flex space-x-8 font-medium text-sm uppercase tracking-wide">
+                <li><a href="/about/" class="hover:text-accent transition">About</a></li>
+                <li class="group relative">
+                    <a href="/services/" class="hover:text-accent transition flex items-center">Services <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></a>
+                    </li>
+                <li><a href="/patients/" class="hover:text-accent transition">Patients</a></li>
+                <li><a href="/blog/" class="hover:text-accent transition">Blog</a></li>
+                <li><a href="/contact/" class="hover:text-accent transition">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="text-xs text-gray-500 uppercase">Call Us Today</span>
+                    <a href="tel:7039157330" class="font-bold text-primary hover:text-accent">(703) 915-7330</a>
+                </div>
+                <a href="#book" class="bg-accent hover:bg-primary text-white px-6 py-3 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-accent/50 uppercase">Book Online</a>
+                <button class="text-xs font-bold border border-gray-300 px-2 py-1 rounded hover:bg-gray-100">ES</button>
+            </div>
         </nav>
-        <a href="#contact" class="btn btn-accent" style="padding: 10px 20px;">Записаться</a>
     </header>
 
-    <section class="hero">
-        <video autoplay muted loop playsinline class="hero-video">
-            <source src="assets/video/hero.mp4" type="video/mp4">
-        </video>
-        <div class="overlay"></div>
-        <div class="hero-content" data-aos="zoom-out">
-            <h1>Здоровье в деталях</h1>
-            <p>Премиальная стоматология с заботой о вас</p>
-            <a href="#services" class="btn btn-accent">Наши Услуги</a>
-        </div>
-    </section>
-
-    <section id="services" class="container">
-        <h2 data-aos="fade-up">Наши Направления</h2>
-        <div class="services-grid">
-            <div class="s-card" data-aos="fade-up" data-aos-delay="100">
-                <img src="assets/img/service1.webp" alt="Service 1">
-                <div class="s-info"><h3>Имплантация</h3><p>Верните уверенность в улыбке</p></div>
-            </div>
-            <div class="s-card" data-aos="fade-up" data-aos-delay="200">
-                <img src="assets/img/service2.webp" alt="Service 2">
-                <div class="s-info"><h3>Виниры</h3><p>Создание идеальной эстетики</p></div>
-            </div>
-            <div class="s-card" data-aos="fade-up" data-aos-delay="300">
-                <img src="assets/img/service3.webp" alt="Service 3">
-                <div class="s-info"><h3>3D-Диагностика</h3><p>Точность до миллиметра</p></div>
+    <section class="hero-gradient min-h-[80vh] flex items-center text-white relative">
+        <div class="container mx-auto px-4 py-20">
+            <div class="max-w-3xl">
+                <span class="inline-block bg-gold/20 text-gold px-4 py-1 rounded-full text-sm font-bold mb-6 border border-gold/30">Fairfax Station's Top-Rated Dentist</span>
+                <h1 class="font-heading text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    A Radiant Smile <br><span class="text-accent">Starts With Us.</span>
+                </h1>
+                <p class="text-lg md:text-xl mb-10 text-gray-200 leading-relaxed">
+                    At Healthy Smiles Dentistry, we deliver an all-encompassing suite of dental care made for you and the people you love. Judgment-free, compassionate, and modern.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#book" class="bg-white text-primary hover:bg-gold hover:text-white px-8 py-4 rounded-full font-bold text-lg text-center transition-all">New Patient Special</a>
+                    <a href="#services" class="border-2 border-white/50 hover:border-white px-8 py-4 rounded-full font-bold text-lg text-center transition-all">Explore Services</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="faq" class="container" style="max-width: 800px;">
-        <h2 data-aos="fade-up">Вопросы и ответы</h2>
-        <div class="faq-item">
-            <div class="faq-header">Нужна ли предварительная консультация? <span>+</span></div>
-            <div class="faq-body"><p style="padding-bottom:20px;">Да, это позволяет составить точный план лечения и рассчитать стоимость.</p></div>
-        </div>
-        <div class="faq-item">
-            <div class="faq-header">Как долго длится установка виниров? <span>+</span></div>
-            <div class="faq-body"><p style="padding-bottom:20px;">Обычно весь процесс занимает от 7 до 14 дней за два визита.</p></div>
-        </div>
-    </section>
-
-    <section id="contact" class="container">
-        <div class="contact-flex">
-            <div data-aos="fade-right">
-                <h2>Запись на приём</h2>
-                <p style="margin-bottom: 30px;">Оставьте контакты, и мы подберем удобное время.</p>
-                <form action="https://formspree.io/f/YOUR_ID" method="POST">
-                    <input type="text" name="name" placeholder="Ваше имя" required>
-                    <input type="tel" name="phone" placeholder="Ваш телефон" required>
-                    <select name="service">
-                        <option>Консультация</option>
-                        <option>Лечение</option>
-                        <option>Чистка</option>
-                    </select>
-                    <button type="submit" class="btn btn-accent">Отправить</button>
-                </form>
-            </div>
-            <div data-aos="fade-left" style="background: var(--gray-bg); padding: 40px; border-radius: 20px;">
-                <h3>Контакты</h3>
-                <p style="margin: 20px 0;">📍 Москва, Пресненская наб. 12</p>
-                <p>📞 +7 (495) 000-00-00</p>
-                <div style="margin-top:20px; height:200px; background:#ddd; border-radius:10px;"></div>
+    <section class="py-12 bg-white border-b">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
+            <img src="https://www.invisalign.com/etc.clientlibs/invisalign/clientlibs/clientlib-site/resources/images/logo-gold.svg" alt="Gold Provider" class="h-20 grayscale hover:grayscale-0 transition cursor-help">
+            <div>
+                <h3 class="font-heading text-2xl font-bold text-primary">Invisalign® Gold Provider</h3>
+                <p class="text-gray-600 max-w-xl">Advanced training and successfully treated numerous patients with Invisalign in Fairfax.</p>
             </div>
         </div>
     </section>
 
-    <footer style="background: var(--primary); color: white; padding: 40px 0; text-align: center;">
-        <p>© 2026 LUXE DENTAL CLINIC</p>
+    <section id="offers" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl font-bold text-primary mb-4">Exclusive New Patient Offers</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition group">
+                    <div class="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-white transition">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">$119 New Patient Special</h3>
+                    <p class="text-gray-600 mb-6">Teeth cleaning, comprehensive exam, and digital X-Rays for a low cost.</p>
+                    <a href="#" class="text-accent font-bold uppercase text-sm tracking-widest hover:text-primary">Claim Now →</a>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-primary/10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold text-white text-[10px] font-bold px-4 py-1 uppercase">Best Value</div>
+                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">$1,000 Off Invisalign</h3>
+                    <p class="text-gray-600 mb-6">Get the straight smile you've been dreaming of. Discreet and comfortable treatment.</p>
+                    <a href="#" class="text-primary font-bold uppercase text-sm tracking-widest hover:text-accent">Claim Now →</a>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center mb-6 text-gold">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">$100 Off Whitening</h3>
+                    <p class="text-gray-600 mb-6">Professional custom-fit whitening trays. Several shades brighter results.</p>
+                    <a href="#" class="text-gold font-bold uppercase text-sm tracking-widest">Claim Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white" id="services">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="font-heading text-4xl font-bold text-primary mb-4">Complete Dental Care</h2>
+                    <p class="text-gray-600">From preventive cleanings to advanced oral surgeries, our Fairfax team is equipped to handle all your dental needs under one roof.</p>
+                </div>
+                <a href="/services/" class="border-b-2 border-accent text-accent font-bold pb-1 hover:text-primary hover:border-primary transition">View All 15+ Services</a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 text-center">
+                <div class="p-6 rounded-2xl border border-gray-50 hover:bg-gray-50 transition group cursor-pointer">
+                    <div class="mb-4 flex justify-center text-primary group-hover:scale-110 transition duration-300">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h4 class="font-bold text-sm uppercase tracking-wider">Preventive</h4>
+                </div>
+                </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-primary text-white overflow-hidden">
+        <div class="container mx-auto px-4 text-center mb-12">
+            <h2 class="font-heading text-4xl font-bold mb-4">Patient Experiences</h2>
+            <div class="flex justify-center text-gold gap-1 mb-2">
+                ★★★★★
+            </div>
+            <p class="text-blue-200 uppercase tracking-widest text-sm">290+ 5-Star Reviews</p>
+        </div>
+        
+        <div class="swiper mySwiper container mx-auto px-4">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide bg-white/10 p-10 rounded-3xl border border-white/10">
+                    <p class="italic text-lg mb-6">"Dr. Riddhi Doshi is really really awesome! My kids had their first dental appointment with her and they loved the experience!"</p>
+                    <div class="font-bold text-gold">Mansi N.</div>
+                </div>
+                </div>
+            <div class="swiper-pagination mt-8"></div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 pt-20 pb-10">
+        <div class="container mx-auto px-4 grid md:grid-cols-4 gap-12 border-b border-gray-800 pb-16">
+            <div class="col-span-2">
+                <h3 class="text-white font-heading text-2xl font-bold mb-6 italic italic">Healthy Smiles Dentistry</h3>
+                <p class="mb-8 max-w-sm">We provide compassionate dental care in Fairfax Station, VA. Our modern office is equipped with the latest technology for your comfort.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-accent transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Navigation</h4>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-accent">Meet Dr. Doshi</a></li>
+                    <li><a href="#" class="hover:text-accent">Member Plan</a></li>
+                    <li><a href="#" class="hover:text-accent">Emergency Care</a></li>
+                    <li><a href="#" class="hover:text-accent">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Connect</h4>
+                <p class="text-sm mb-4">11401 Government Center Pkwy<br>Fairfax, VA 22030</p>
+                <p class="text-white font-bold text-lg">(703) 915-7330</p>
+                <p class="text-sm mt-4">info@healthysmilesdentistryva.com</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 pt-10 text-center text-[10px] uppercase tracking-[0.2em]">
+            &copy; 2026 Healthy Smiles Dentistry | Website Redesign Project | All Rights Reserved
+        </div>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        AOS.init({ duration: 800, once: true });
-
-        window.onscroll = () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) nav.classList.add('scrolled');
-            else nav.classList.remove('scrolled');
-        };
-
-        document.querySelectorAll('.faq-header').forEach(h => {
-            h.addEventListener('click', () => {
-                const body = h.nextElementSibling;
-                body.style.maxHeight = body.style.maxHeight ? null : body.scrollHeight + "px";
-            });
+        var swiper = new Swiper(".mySwiper", {
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                640: { slidesPerView: 1 },
+                1024: { slidesPerView: 2, spaceBetween: 30 }
+            }
         });
     </script>
 </body>
