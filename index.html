@@ -1,198 +1,191 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIRIS Dental | Экспертная Стоматология</title>
+    <title>LUXE DENT | Премиальная Стоматология</title>
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="Инновационная стоматология: имплантация, виниры и эстетика. Запишитесь на прием.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&display=swap');
+        :root {
+            --primary: #1A252F;
+            --accent: #0077B6;
+            --gold: #C5A059;
+            --light: #FFFFFF;
+            --gray-bg: #F8FAFB;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--primary); background: var(--light); line-height: 1.6; }
         
-        body { font-family: 'Manrope', sans-serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+        h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 50px; }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 5%; transition: var(--transition);
+        }
+        header.scrolled { background: rgba(255,255,255,0.98); padding: 15px 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 1px; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center; overflow: hidden;
+        }
+        .hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: -1; }
         
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 8vw, 5rem); margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 40px; font-weight: 300; }
 
-        .hero-section {
-            background: radial-gradient(circle at 70% 30%, #f0f9ff 0%, #ffffff 100%);
+        .btn {
+            display: inline-block; padding: 16px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.8rem;
+            letter-spacing: 1.5px; transition: var(--transition);
         }
+        .btn-accent { background: var(--accent); color: white; border: none; }
+        .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,119,182,0.3); }
 
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        /* --- Services Grid --- */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .s-card {
+            position: relative; height: 400px; border-radius: 15px; overflow: hidden;
+            cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
+        .s-card img { width: 100%; height: 100%; object-fit: cover; transition: 1s; }
+        .s-card:hover img { transform: scale(1.1); }
+        .s-info { position: absolute; bottom: 0; padding: 30px; color: white; background: linear-gradient(transparent, rgba(0,0,0,0.8)); width: 100%; }
 
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-        }
+        /* --- Form --- */
+        .contact-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, select { padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+        /* --- FAQ --- */
+        .faq-item { background: var(--gray-bg); margin-bottom: 10px; border-radius: 10px; }
+        .faq-header { padding: 20px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; }
+        .faq-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: 0.3s; color: #555; }
+
+        @media (max-width: 768px) {
+            .contact-flex { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
-<body class="bg-white text-slate-900">
+<body>
 
-    <nav class="fixed w-full z-[100] glass-nav">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-extrabold tracking-tighter text-blue-600 flex items-center">
-                <i class="fa-solid fa-tooth mr-2"></i>AIRIS<span class="text-slate-800">DENTAL</span>
-            </a>
-            
-            <div class="hidden lg:flex space-x-10 font-semibold text-sm uppercase tracking-widest text-slate-600">
-                <a href="#services" class="hover:text-blue-600 transition">Услуги</a>
-                <a href="#about" class="hover:text-blue-600 transition">О клинике</a>
-                <a href="#offers" class="hover:text-blue-600 transition">Акции</a>
-                <a href="#reviews" class="hover:text-blue-600 transition">Отзывы</a>
-            </div>
+    <header id="navbar">
+        <a href="#" class="logo">LUXE DENT</a>
+        <nav class="nav-links">
+            <a href="#services">Услуги</a>
+            <a href="#about">О нас</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Запись</a>
+        </nav>
+        <a href="#contact" class="btn btn-accent" style="padding: 10px 20px;">Записаться</a>
+    </header>
 
-            <div class="flex items-center space-x-4">
-                <a href="tel:+79000000000" class="hidden sm:block font-bold text-slate-800 tracking-tight">+7 (900) 000-00-00</a>
-                <button onclick="toggleModal()" class="bg-blue-600 text-white px-7 py-3 rounded-full font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-95">
-                    Записаться
-                </button>
-            </div>
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+        <div class="hero-content" data-aos="zoom-out">
+            <h1>Здоровье в деталях</h1>
+            <p>Премиальная стоматология с заботой о вас</p>
+            <a href="#services" class="btn btn-accent">Наши Услуги</a>
         </div>
-    </nav>
+    </section>
 
-    <section class="hero-section pt-40 pb-24 overflow-hidden">
-        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center">
-            <div class="lg:w-1/2 text-center lg:text-left z-10">
-                <h1 class="text-5xl lg:text-7xl font-extrabold leading-[1.1] mb-8">
-                    Здоровая улыбка <br> начинается <span class="text-blue-600">с заботы.</span>
-                </h1>
-                <p class="text-xl text-slate-500 mb-10 max-w-lg mx-auto lg:mx-0">
-                    Передовые технологии диагностики и бережное лечение без боли. Мы создаем стандарты современной стоматологии.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                    <button class="bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-slate-800 transition shadow-xl">Консультация врача</button>
-                    <div class="flex items-center space-x-3 px-6 py-4">
-                        <div class="flex -space-x-3">
-                            <img class="w-10 h-10 rounded-full border-4 border-white" src="https://i.pravatar.cc/100?img=1" alt="">
-                            <img class="w-10 h-10 rounded-full border-4 border-white" src="https://i.pravatar.cc/100?img=2" alt="">
-                            <img class="w-10 h-10 rounded-full border-4 border-white" src="https://i.pravatar.cc/100?img=3" alt="">
-                        </div>
-                        <span class="text-sm font-bold text-slate-600">10k+ довольных пациентов</span>
-                    </div>
-                </div>
+    <section id="services" class="container">
+        <h2 data-aos="fade-up">Наши Направления</h2>
+        <div class="services-grid">
+            <div class="s-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="assets/img/service1.webp" alt="Service 1">
+                <div class="s-info"><h3>Имплантация</h3><p>Верните уверенность в улыбке</p></div>
             </div>
-            <div class="lg:w-1/2 mt-16 lg:mt-0 relative">
-                <div class="animate-float">
-                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800" 
-                         class="rounded-[40px] shadow-2xl border-[12px] border-white" alt="Doctor">
-                </div>
-                <div class="absolute top-10 -right-10 bg-white p-6 rounded-2xl shadow-2xl hidden md:block">
-                    <div class="flex items-center space-x-4">
-                        <div class="bg-green-100 text-green-600 p-3 rounded-full"><i class="fa-solid fa-check"></i></div>
-                        <div>
-                            <p class="font-bold">Безопасно</p>
-                            <p class="text-xs text-slate-400">Стерильность 100% по ISO</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="s-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="assets/img/service2.webp" alt="Service 2">
+                <div class="s-info"><h3>Виниры</h3><p>Создание идеальной эстетики</p></div>
+            </div>
+            <div class="s-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="assets/img/service3.webp" alt="Service 3">
+                <div class="s-info"><h3>3D-Диагностика</h3><p>Точность до миллиметра</p></div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-24 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="max-w-2xl mb-16">
-                <h2 class="text-4xl font-extrabold mb-4">Наши услуги</h2>
-                <div class="h-1.5 w-20 bg-blue-600 rounded-full"></div>
+    <section id="faq" class="container" style="max-width: 800px;">
+        <h2 data-aos="fade-up">Вопросы и ответы</h2>
+        <div class="faq-item">
+            <div class="faq-header">Нужна ли предварительная консультация? <span>+</span></div>
+            <div class="faq-body"><p style="padding-bottom:20px;">Да, это позволяет составить точный план лечения и рассчитать стоимость.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-header">Как долго длится установка виниров? <span>+</span></div>
+            <div class="faq-body"><p style="padding-bottom:20px;">Обычно весь процесс занимает от 7 до 14 дней за два визита.</p></div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <div class="contact-flex">
+            <div data-aos="fade-right">
+                <h2>Запись на приём</h2>
+                <p style="margin-bottom: 30px;">Оставьте контакты, и мы подберем удобное время.</p>
+                <form action="https://formspree.io/f/YOUR_ID" method="POST">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                    <input type="tel" name="phone" placeholder="Ваш телефон" required>
+                    <select name="service">
+                        <option>Консультация</option>
+                        <option>Лечение</option>
+                        <option>Чистка</option>
+                    </select>
+                    <button type="submit" class="btn btn-accent">Отправить</button>
+                </form>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="service-card bg-slate-50 p-10 rounded-[32px] transition-all border border-transparent hover:border-blue-100">
-                    <i class="fa-solid fa-wand-magic-sparkles text-4xl text-blue-600 mb-6"></i>
-                    <h3 class="text-2xl font-bold mb-4">Эстетика</h3>
-                    <p class="text-slate-500 mb-6">Виниры из E-max керамики и безопасное отбеливание ZOOM4.</p>
-                    <button class="font-bold text-blue-600 hover:text-blue-800">Подробнее <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></button>
-                </div>
-                <div class="service-card bg-slate-50 p-10 rounded-[32px] transition-all border border-transparent hover:border-blue-100">
-                    <i class="fa-solid fa-screwdriver-wrench text-4xl text-blue-600 mb-6"></i>
-                    <h3 class="text-2xl font-bold mb-4">Имплантация</h3>
-                    <p class="text-slate-500 mb-6">Восстановление зубов за один день по протоколу All-on-4.</p>
-                    <button class="font-bold text-blue-600 hover:text-blue-800">Подробнее <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></button>
-                </div>
-                <div class="service-card bg-slate-50 p-10 rounded-[32px] transition-all border border-transparent hover:border-blue-100">
-                    <i class="fa-solid fa-align-center text-4xl text-blue-600 mb-6"></i>
-                    <h3 class="text-2xl font-bold mb-4">Ортодонтия</h3>
-                    <p class="text-slate-500 mb-6">Элайнеры и брекет-системы для безупречного прикуса.</p>
-                    <button class="font-bold text-blue-600 hover:text-blue-800">Подробнее <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></button>
-                </div>
+            <div data-aos="fade-left" style="background: var(--gray-bg); padding: 40px; border-radius: 20px;">
+                <h3>Контакты</h3>
+                <p style="margin: 20px 0;">📍 Москва, Пресненская наб. 12</p>
+                <p>📞 +7 (495) 000-00-00</p>
+                <div style="margin-top:20px; height:200px; background:#ddd; border-radius:10px;"></div>
             </div>
         </div>
     </section>
 
-    <section id="offers" class="py-24 bg-slate-900 text-white">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold mb-12">Актуальные предложения</h2>
-            <div class="flex flex-wrap justify-center gap-6">
-                <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 flex-1 min-w-[300px] max-w-[400px]">
-                    <div class="text-blue-400 text-sm font-bold uppercase mb-2 tracking-widest">Акции месяца</div>
-                    <div class="text-3xl font-bold mb-4">Скидка -20%</div>
-                    <p class="text-slate-400 mb-6">На первичную гигиену полости рта и осмотр главврача.</p>
-                    <button class="w-full bg-blue-600 py-4 rounded-xl font-bold">Получить купон</button>
-                </div>
-                <div class="bg-blue-600 p-8 rounded-3xl flex-1 min-w-[300px] max-w-[400px]">
-                    <div class="text-white/70 text-sm font-bold uppercase mb-2 tracking-widest">Invisalign</div>
-                    <div class="text-3xl font-bold mb-4">Элайнеры в рассрочку</div>
-                    <p class="text-white/80 mb-6">Рассрочка 0% без переплат на 12 месяцев. Мечта ближе.</p>
-                    <button class="w-full bg-white text-blue-600 py-4 rounded-xl font-bold">Узнать условия</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-white border-t py-12">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
-            <div class="mb-4 md:mb-0">
-                © 2026 AIRIS DENTAL. Лицензия №ЛО-77-01-020.
-            </div>
-            <div class="flex space-x-6">
-                <a href="#" class="hover:text-blue-600 transition">Политика конфиденциальности</a>
-                <a href="#" class="hover:text-blue-600 transition">Цены</a>
-                <a href="#" class="hover:text-blue-600 transition">Наши врачи</a>
-            </div>
-        </div>
+    <footer style="background: var(--primary); color: white; padding: 40px 0; text-align: center;">
+        <p>© 2026 LUXE DENTAL CLINIC</p>
     </footer>
 
-    <div id="bookingModal" class="fixed inset-0 z-[200] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-[32px] p-10 relative">
-            <button onclick="toggleModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-900">
-                <i class="fa-solid fa-xmark text-2xl"></i>
-            </button>
-            <h3 class="text-3xl font-bold mb-2">Запись на прием</h3>
-            <p class="text-slate-500 mb-8 text-sm">Оставьте данные, и мы перезвоним в течение 5 минут.</p>
-            <form class="space-y-4">
-                <input type="text" placeholder="Ваше имя" class="w-full bg-slate-50 p-4 rounded-xl border border-transparent focus:border-blue-600 focus:bg-white outline-none transition">
-                <input type="tel" placeholder="+7 (___) ___-__-__" class="w-full bg-slate-50 p-4 rounded-xl border border-transparent focus:border-blue-600 focus:bg-white outline-none transition">
-                <button type="submit" class="w-full bg-blue-600 text-white py-5 rounded-xl font-bold text-lg hover:shadow-xl transition">Отправить заявку</button>
-            </form>
-        </div>
-    </div>
-
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        function toggleModal() {
-            const modal = document.getElementById('bookingModal');
-            modal.classList.toggle('hidden');
-        }
+        AOS.init({ duration: 800, once: true });
 
-        // Закрытие модалки при клике вне её
-        window.onclick = function(event) {
-            const modal = document.getElementById('bookingModal');
-            if (event.target == modal) {
-                modal.classList.add('hidden');
-            }
-        }
+        window.onscroll = () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        };
+
+        document.querySelectorAll('.faq-header').forEach(h => {
+            h.addEventListener('click', () => {
+                const body = h.nextElementSibling;
+                body.style.maxHeight = body.style.maxHeight ? null : body.scrollHeight + "px";
+            });
+        });
     </script>
-
 </body>
 </html>
